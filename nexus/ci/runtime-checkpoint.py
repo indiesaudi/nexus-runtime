@@ -22,7 +22,7 @@ def read(p):
 
 def context():
     sha = os.environ.get('GITHUB_SHA', '')
-    if (os.environ.get('GITHUB_REPOSITORY') != 'domsvoboda/nexus-runtime'
+    if (os.environ.get('GITHUB_REPOSITORY') not in ('domsvoboda/nexus-runtime', 'indiesaudi/nexus-runtime')
             or os.environ.get('GITHUB_REF') != 'refs/heads/main'
             or not re.fullmatch('[0-9a-f]{40}', sha)):
         raise ValueError('Checkpoint requires the exact main workflow context')

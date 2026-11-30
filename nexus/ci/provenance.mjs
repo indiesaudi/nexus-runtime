@@ -44,7 +44,7 @@ export function validateGateResults(results,arch='x64') {
 export function validatePackagedArchitecture(built,opts){
  const {arch,repository,proofArch,gates}=opts;
  if(!Object.hasOwn(nativeGates,arch)||proofArch!==arch)throw new Error('Candidate architecture and native proof disagree');
- if(repository!=='domsvoboda/nexus-runtime')throw new Error('Candidate repository identity is not this family');
+ if(repository!=='domsvoboda/nexus-runtime'&&repository!=='indiesaudi/nexus-runtime')throw new Error('Candidate repository identity is not this family');
  const expectedName='nexus-runtime-11.0-experimental'+(arch==='arm64'?'-arm64':'')+'-g[a-f0-9]{8}';
  if(new RegExp('^'+expectedName+'$').test(built.name)===false||path.basename(built.runtime)!==built.name)throw new Error('Candidate name does not match its architecture');
  const actualArch=built.metadata?.targetArchitecture==='arm64'?'arm64':'x64';

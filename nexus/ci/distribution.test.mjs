@@ -222,7 +222,7 @@ test('the ARM64 workflow builds only as its own family on manual main and never 
   const text=fs.readFileSync(path.join(repository,'.github/workflows/nexus-runtime-arm64.yml'),'utf8');
   const jobs=text.slice(text.indexOf('\njobs:\n')).split(/\n  (?=[a-z-]+:\n)/).slice(1);
   assert.ok(jobs.length>=3);
-  for(const job of jobs)assert.equal(job.split('\n')[1],"    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'domsvoboda/nexus-runtime'");
+  for(const job of jobs)assert.equal(job.split('\n')[1],"    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (github.repository == 'domsvoboda/nexus-runtime' || github.repository == 'indiesaudi/nexus-runtime')");
   assert.match(text,/^on:\n  push:\n    branches: \[main\]\n  workflow_dispatch:\npermissions:\n  contents: read\n/m);
   assert.doesNotMatch(text,/pull_request|contents: write|gh release|secrets\./);
   // Ordinary pushes never reach a compile or packaging step.
